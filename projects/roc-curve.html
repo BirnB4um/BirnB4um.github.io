@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="blue">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Explore ROC curves, classification thresholds, and AUC with an interactive example.">
+        <meta name="site-root" content="../">
+        <meta name="site-map" content="false">
+        <meta name="page-map" content="true">
+        <title>Understanding ROC curves</title>
+        <script vite-ignore src="../theme-init.js"></script>
+        <link rel="stylesheet" href="/src/style.css">
+        <link rel="stylesheet" href="/src/roc.css">
+        <script type="module" src="/src/main.js"></script>
+        <script type="module" src="/src/roc.js"></script>
+    </head>
+    <body>
+        <main>
+            <section>
+                <h1>Understanding ROC curves<span>_</span></h1>
+                <p>A classifier gives each case a score. A threshold turns that score into a yes or no.
+                    Move the threshold to see the trade-off between finding positives and raising false alarms.</p>
+            </section>
+
+            <section>
+                <h2>Try a threshold</h2>
+                <p>These 10 example cases have known outcomes and fixed scores. A case is predicted positive
+                    when its score is <strong>at least</strong> the threshold.</p>
+                <noscript><p>Enable JavaScript to use the interactive example.</p></noscript>
+                <div class="roc-demo" hidden>
+                    <div class="roc-control">
+                        <label for="threshold">Prediction threshold: <output id="threshold-value" for="threshold">0.60</output></label>
+                        <input id="threshold" type="range" min="0" max="100" step="1" value="60">
+                        <div class="roc-range-labels"><span>0.00 &mdash; more positives</span><span>1.00 &mdash; fewer positives</span></div>
+                        <div class="roc-presets" aria-label="Example thresholds">
+                            <button type="button" data-threshold="25">More alerts (0.25)</button>
+                            <button type="button" data-threshold="60">Default (0.60)</button>
+                            <button type="button" data-threshold="85">Fewer alerts (0.85)</button>
+                        </div>
+                    </div>
+
+                    <div class="roc-visuals">
+                        <figure class="roc-figure">
+                            <svg viewBox="0 0 420 340" role="img" aria-labelledby="roc-title roc-description">
+                                <title id="roc-title">Receiver operating characteristic curve</title>
+                                <desc id="roc-description">The curve shows true positive rate against false positive rate as the threshold changes. The dot shows the selected threshold.</desc>
+                                <path class="roc-grid" d="M 60 20 V 280 H 320 M 60 150 H 320 M 190 20 V 280"></path>
+                                <path class="roc-baseline" d="M 60 280 L 320 20"></path>
+                                <path class="roc-line" id="roc-curve"></path>
+                                <circle class="roc-point" id="roc-point" r="6"></circle>
+                                <g class="roc-axis-labels">
+                                    <text x="60" y="299" text-anchor="middle">0</text>
+                                    <text x="320" y="299" text-anchor="middle">1</text>
+                                    <text x="49" y="284" text-anchor="end">0</text>
+                                    <text x="49" y="25" text-anchor="end">1</text>
+                                    <text x="190" y="328" text-anchor="middle">False positive rate</text>
+                                    <text x="16" y="150" text-anchor="middle" transform="rotate(-90 16 150)">True positive rate</text>
+                                </g>
+                            </svg>
+                            <figcaption><span class="roc-key-line"></span> model &nbsp; <span class="roc-key-dot"></span> selected threshold &nbsp; <span class="roc-key-baseline"></span> random ranking</figcaption>
+                        </figure>
+
+                        <div class="roc-results" aria-live="polite" aria-atomic="true">
+                            <p class="roc-metric">True positive rate <strong id="tpr">60%</strong><small>positives correctly found</small></p>
+                            <p class="roc-metric">False positive rate <strong id="fpr">40%</strong><small>negatives incorrectly flagged</small></p>
+                            <p class="roc-metric">Area under curve <strong id="auc">0.76</strong><small>across all thresholds</small></p>
+                        </div>
+                    </div>
+
+                    <h3>What happened to the cases?</h3>
+                    <div class="roc-table-wrap">
+                        <table class="roc-matrix">
+                            <caption>Confusion matrix at the selected threshold</caption>
+                            <thead><tr><th scope="col">Actual outcome</th><th scope="col">Predicted positive</th><th scope="col">Predicted negative</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Positive (5)</th><td><strong id="tp">3</strong> true positives</td><td><strong id="fn">2</strong> false negatives</td></tr>
+                                <tr><th scope="row">Negative (5)</th><td><strong id="fp">2</strong> false positives</td><td><strong id="tn">3</strong> true negatives</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="roc-scores">Scores &mdash; actual positives: 0.95, 0.87, 0.73, 0.59, 0.37;
+                        actual negatives: 0.82, 0.66, 0.48, 0.25, 0.12.</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Reading the curve</h2>
+                <p>The <strong>true positive rate</strong> is true positives divided by all actual positives.
+                    The <strong>false positive rate</strong> is false positives divided by all actual negatives.</p>
+                <p>As the threshold decreases, more cases are predicted positive. The dot moves from the
+                    bottom left toward the top right; each step comes from another score crossing the threshold.
+                    A point closer to the top left means more positives found with fewer false alarms.</p>
+            </section>
+            <section>
+                <h2>What does AUC mean?</h2>
+                <p>The area under the ROC curve (AUC) summarizes ranking across thresholds. It is the
+                    probability that a randomly chosen positive receives a higher score than a randomly chosen
+                    negative, with ties counting as half. An AUC of 0.5 corresponds to random ranking;
+                    1.0 is perfect ranking.</p>
+                <p>AUC does not choose a threshold for you. The right trade-off depends on the costs of
+                    false positives and false negatives. When positives are rare, also consider a
+                    precision-recall curve: a low false positive rate can still mean many false alarms.</p>
+            </section>
+        </main>
+    </body>
+</html>
