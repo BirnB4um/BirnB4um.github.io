@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="blue">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Page not found.">
+        <meta name="site-root" content="./">
+        <meta name="site-map" content="false">
+        <meta name="page-map" content="false">
+        <meta name="back-button" content="false">
+        <title>404 - Not Found</title>
+        <script vite-ignore src="./theme-init.js"></script>
+        <link rel="stylesheet" href="/src/style.css">
+        <script type="module" src="/src/main.js"></script>
+    </head>
+    <body>
+        <main>
+            <section class="not-found">
+                <h1>404 - Not Found</h1>
+                <img class="http-cat" src="https://http.cat/404" alt="HTTP 404 cat">
+                <a class="not-found-link" href="./">Return home <span aria-hidden="true">&rarr;</span></a>
+            </section>
+        </main>
+        <script>
+            (async () => {
+                let directory = new URL('.', window.location.href);
+                while (true) {
+                    try {
+                        const response = await fetch(new URL('theme-init.js', directory));
+                        if (response.ok && (await response.text()).includes('window.siteThemes')) {
+                            document.querySelectorAll('.site-name, .not-found-link')
+                                .forEach((link) => { link.href = directory.href; });
+                            return;
+                        }
+                    } catch (error) {
+                        console.warn('Could not locate the site root:', error);
+                    }
+                    const parent = new URL('../', directory);
+                    if (parent.href === directory.href) break;
+                    directory = parent;
+                }
+                console.warn('Could not locate the site root for the 404 page.');
+            })();
+        </script>
+    </body>
+</html>

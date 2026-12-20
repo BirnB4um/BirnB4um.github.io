@@ -1,0 +1,194 @@
+.roc-demo {
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.roc-control label,
+.roc-control input {
+    display: block;
+    width: 100%;
+}
+
+.roc-control label {
+    font-weight: bold;
+}
+
+.roc-control output,
+.roc-metric strong {
+    color: var(--accent);
+}
+
+.roc-control input {
+    margin: 0.75rem 0 0.25rem;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.roc-range-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--muted);
+    font-size: 0.7rem;
+}
+
+.roc-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.roc-presets button {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.roc-presets button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.roc-visuals {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 0.7fr);
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.roc-figure {
+    min-width: 0;
+    margin: 0;
+}
+
+.roc-figure svg {
+    display: block;
+    width: 100%;
+}
+
+.roc-grid {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1;
+}
+
+.roc-baseline {
+    fill: none;
+    stroke: var(--muted);
+    stroke-dasharray: 4 5;
+}
+
+.roc-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+.roc-point {
+    fill: var(--accent-alt);
+    stroke: var(--surface);
+    stroke-width: 2;
+}
+
+.roc-axis-labels {
+    fill: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.roc-figure figcaption {
+    color: var(--muted);
+    font-size: 0.7rem;
+}
+
+.roc-key-line,
+.roc-key-baseline {
+    display: inline-block;
+    width: 1rem;
+    vertical-align: middle;
+    border-top: 2px solid var(--accent);
+}
+
+.roc-key-baseline {
+    border-color: var(--muted);
+    border-top-style: dashed;
+}
+
+.roc-key-dot {
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--accent-alt);
+}
+
+.roc-metric {
+    padding: 0.6rem 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 0.8rem;
+}
+
+.roc-metric strong,
+.roc-metric small {
+    display: block;
+}
+
+.roc-metric strong {
+    font-size: 1.4rem;
+}
+
+.roc-metric small,
+.roc-scores {
+    color: var(--muted);
+}
+
+.roc-table-wrap {
+    overflow-x: auto;
+}
+
+.roc-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    text-align: left;
+}
+
+.roc-matrix caption {
+    margin-bottom: 0.5rem;
+    text-align: left;
+}
+
+.roc-matrix th,
+.roc-matrix td {
+    padding: 0.5rem;
+    border: 1px solid var(--line);
+}
+
+.roc-matrix td strong {
+    color: var(--accent);
+}
+
+.roc-scores {
+    margin: 1rem 0 0;
+    font-size: 0.75rem;
+}
+
+@media (max-width: 550px) {
+    .roc-visuals {
+        grid-template-columns: 1fr;
+    }
+
+    .roc-results {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+        gap: 0.75rem;
+    }
+}
