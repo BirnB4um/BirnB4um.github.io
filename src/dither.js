@@ -47,10 +47,13 @@ function readSettings(canvas) {
 
     const endpoints = ['--dither-start', '--dither-end'].map((name) => {
         const color = styles.getPropertyValue(name).trim();
-        if (!/^#[\da-f]{6}$/i.test(color)) {
-            throw new Error(`${name} must be a six-digit hex color.`);
+        if (!/^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(color)) {
+            throw new Error(`${name} must be a three- or six-digit hex color.`);
         }
-        return [1, 3, 5].map((offset) => Number.parseInt(color.slice(offset, offset + 2), 16));
+        const hex = color.length === 4
+            ? [...color.slice(1)].map((digit) => digit + digit).join('')
+            : color.slice(1);
+        return [0, 2, 4].map((offset) => Number.parseInt(hex.slice(offset, offset + 2), 16));
     });
     const count = readNumber('--dither-colors', 2, 32, true);
     const colors = Array.from({ length: count }, (_, index) =>
