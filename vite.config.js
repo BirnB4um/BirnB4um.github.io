@@ -348,6 +348,14 @@ function renderPage(html, context) {
                         <path d="M20.5 15.1A8.5 8.5 0 0 1 8.9 3.5a8.5 8.5 0 1 0 11.6 11.6Z"></path>
                     </svg>
                 </button>
+                <button class="dither-toggle" type="button" hidden>
+                    <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                        <path d="M8 5v14M16 5v14"></path>
+                    </svg>
+                    <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m8 5 11 7-11 7V5Z"></path>
+                    </svg>
+                </button>
             </header>
             <div class="layout${sidebar ? '' : ' layout--no-sidebar'}">
                 ${sidebar}

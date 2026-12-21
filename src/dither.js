@@ -83,6 +83,8 @@ export function createDitherBackground(canvas) {
     }
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const root = document.documentElement;
+    let animationEnabled = root.dataset.ditherAnimation !== 'off';
     let settings = readSettings(canvas);
     let image;
     let columns = 0;
@@ -93,7 +95,7 @@ export function createDitherBackground(canvas) {
 
     function draw(time) {
         frame = 0;
-        const animated = !motion.matches && settings.speed > 0;
+        const animated = animationEnabled && !motion.matches && settings.speed > 0;
         if (animated && lastTime !== undefined) {
             elapsed += Math.min((time - lastTime) / 1000, 0.05);
         }
@@ -181,6 +183,15 @@ export function createDitherBackground(canvas) {
 
     function updateSettings() {
         settings = readSettings(canvas);
+        const shouldAnimate = root.dataset.ditherAnimation !== 'off';
+        if (animationEnabled && !shouldAnimate) {
+            cancelAnimationFrame(frame);
+            frame = 0;
+        }
+        animationEnabled = shouldAnimate;
+        if (!animationEnabled) {
+            lastTime = undefined;
+        }
         schedule();
     }
 
@@ -189,7 +200,7 @@ export function createDitherBackground(canvas) {
     const settingsObserver = new MutationObserver(updateSettings);
     settingsObserver.observe(document.documentElement, {
         attributes: true,
-        attributeFilter: ['data-theme', 'class', 'style'],
+        attributeFilter: ['data-theme', 'data-dither-animation', 'class', 'style'],
     });
     settingsObserver.observe(canvas, {
         attributes: true,

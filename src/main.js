@@ -3,8 +3,27 @@ import { initPageMap } from './page-map.js';
 
 const root = document.documentElement;
 const themeToggle = document.querySelector('.theme-toggle');
+const ditherToggle = document.querySelector('.dither-toggle');
 const backToTop = document.querySelector('footer a[href="#top"]');
 const themes = window.siteThemes;
+
+function updateDitherButton(enabled) {
+    const action = enabled ? 'Disable' : 'Enable';
+    ditherToggle.setAttribute('aria-pressed', String(enabled));
+    ditherToggle.setAttribute('aria-label', `${action} background dithering animation`);
+    ditherToggle.title = `${action} background dithering animation`;
+}
+
+let ditherAnimationEnabled = true;
+try {
+    const savedAnimation = localStorage.getItem('dither-animation');
+    if (savedAnimation === 'on' || savedAnimation === 'off') {
+        ditherAnimationEnabled = savedAnimation === 'on';
+    }
+} catch (error) {
+    console.warn('Could not read the saved dithering animation setting:', error);
+}
+root.dataset.ditherAnimation = ditherAnimationEnabled ? 'on' : 'off';
 
 let fadeTimer;
 function updateBackToTop() {
@@ -79,6 +98,19 @@ themeToggle.addEventListener('click', () => {
 });
 updateThemeButton();
 themeToggle.hidden = false;
+
+ditherToggle.addEventListener('click', () => {
+    ditherAnimationEnabled = !ditherAnimationEnabled;
+    root.dataset.ditherAnimation = ditherAnimationEnabled ? 'on' : 'off';
+    updateDitherButton(ditherAnimationEnabled);
+    try {
+        localStorage.setItem('dither-animation', ditherAnimationEnabled ? 'on' : 'off');
+    } catch (error) {
+        console.warn('Could not save the dithering animation setting:', error);
+    }
+});
+updateDitherButton(ditherAnimationEnabled);
+ditherToggle.hidden = false;
 
 document.querySelectorAll('.page-background, [data-dither-background]')
     .forEach(createDitherBackground);

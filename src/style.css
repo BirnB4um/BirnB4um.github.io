@@ -202,7 +202,8 @@ h2 span {
     color: var(--accent);
 }
 
-.theme-toggle {
+.theme-toggle,
+.dither-toggle {
     width: 2.75rem;
     height: 2.75rem;
     padding: 0.55rem;
@@ -213,7 +214,8 @@ h2 span {
     cursor: pointer;
 }
 
-.theme-toggle svg {
+.theme-toggle svg,
+.dither-toggle svg {
     display: block;
     width: 100%;
     height: 100%;
@@ -228,7 +230,18 @@ h2 span {
     display: block;
 }
 
-.theme-toggle:hover {
+.dither-toggle .icon-play,
+:root[data-dither-animation="off"] .dither-toggle .icon-pause {
+    display: none;
+}
+
+.dither-toggle[aria-pressed="false"] .icon-play,
+:root[data-dither-animation="off"] .dither-toggle .icon-play {
+    display: block;
+}
+
+.theme-toggle:hover,
+.dither-toggle:hover {
     border-color: var(--accent);
     color: var(--accent);
 }
