@@ -11,6 +11,35 @@
         <title>Contacts</title>
         <script vite-ignore src="./theme-init.js"></script>
         <link rel="stylesheet" href="/src/style.css">
+        <style>
+            .social-links {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                margin-top: 1.5rem;
+            }
+
+            .social-links a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 3rem;
+                height: 3rem;
+                border: 1px solid var(--line);
+                background: var(--surface);
+                color: var(--text);
+            }
+
+            .social-links a:hover,
+            .social-links a:focus-visible {
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+
+            .social-links svg {
+                fill: currentColor;
+            }
+        </style>
         <script type="module" src="/src/main.js"></script>
     </head>
 

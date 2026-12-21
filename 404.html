@@ -11,6 +11,48 @@
         <title>404 - Not Found</title>
         <script vite-ignore src="./theme-init.js"></script>
         <link rel="stylesheet" href="/src/style.css">
+        <style>
+            .not-found {
+                min-height: calc(100vh - 12rem);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                border-bottom: 0;
+            }
+
+            .not-found h1 {
+                max-width: 32rem;
+            }
+
+            .http-cat {
+                width: min(100%, 32rem);
+                height: auto;
+                margin: 0.75rem auto 0.5rem;
+                align-self: center;
+                border: 1px solid var(--line);
+                background: var(--surface);
+            }
+
+            .not-found-link {
+                width: fit-content;
+                margin-top: 0.75rem;
+                padding: 0.65rem 0.85rem;
+                border: 1px solid var(--line);
+                background: var(--surface);
+                color: var(--text);
+                font-size: 0.875rem;
+                font-weight: 600;
+                text-decoration: none;
+            }
+
+            .not-found-link:hover,
+            .not-found-link:focus-visible {
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+        </style>
         <script type="module" src="/src/main.js"></script>
     </head>
     <body>

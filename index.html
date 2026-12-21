@@ -10,6 +10,56 @@
         <title>Home</title>
         <script vite-ignore src="./theme-init.js"></script>
         <link rel="stylesheet" href="/src/style.css">
+        <style>
+            .intro {
+                position: relative;
+                min-height: 320px;
+                display: flex;
+                align-items: center;
+                overflow: hidden;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .intro-content {
+                position: relative;
+                z-index: 1;
+                max-width: 60%;
+                padding: 3rem 0;
+            }
+
+            .intro-content > p:last-child {
+                max-width: 27rem;
+            }
+
+            .intro-art {
+                position: absolute;
+                right: 0;
+                bottom: 0;
+                width: 42%;
+                height: 85%;
+                object-fit: contain;
+                pointer-events: none;
+            }
+
+            @media (max-width: 850px) {
+                .intro {
+                    display: block;
+                    min-height: 0;
+                }
+
+                .intro-content {
+                    max-width: none;
+                    padding: 2.5rem 0;
+                }
+
+                .intro-art {
+                    position: relative;
+                    width: 55%;
+                    height: 110px;
+                    margin-left: auto;
+                }
+            }
+        </style>
         <script type="module" src="/src/main.js"></script>
     </head>
 

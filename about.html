@@ -10,6 +10,29 @@
         <title>About me</title>
         <script vite-ignore src="./theme-init.js"></script>
         <link rel="stylesheet" href="/src/style.css">
+        <style>
+            .about-smiley {
+                display: inline-block;
+                margin-left: 0.2em;
+                animation: spin-anim 8s linear infinite;
+            }
+
+            @keyframes spin-anim {
+                from {
+                    transform: rotate(0deg);
+                }
+
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .about-smiley {
+                    animation: none;
+                }
+            }
+        </style>
         <script type="module" src="/src/main.js"></script>
     </head>
     <body>

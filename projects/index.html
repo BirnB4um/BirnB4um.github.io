@@ -11,6 +11,35 @@
         <title>Projects</title>
         <script vite-ignore src="../theme-init.js"></script>
         <link rel="stylesheet" href="/src/style.css">
+        <style>
+            .project-list {
+                margin-top: 1.5rem;
+                border-top: 1px dashed var(--line);
+            }
+
+            .project-list article {
+                display: grid;
+                grid-template-columns: 3rem 1fr;
+                gap: 1rem;
+                padding: 1.25rem 0;
+                border-bottom: 1px dashed var(--line);
+            }
+
+            .project-list h2 {
+                margin-bottom: 0.3rem;
+                font-size: 1rem;
+            }
+
+            .project-list p {
+                margin-bottom: 0;
+            }
+
+            .project-index {
+                padding-top: 0.2rem;
+                color: var(--muted);
+                font-size: 0.75rem;
+            }
+        </style>
         <script type="module" src="/src/main.js"></script>
     </head>
     <body>
