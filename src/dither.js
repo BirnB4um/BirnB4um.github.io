@@ -1,11 +1,11 @@
 const blobs = [
-    { x: 0.08, y: 0.18, radius: 0.15, phase: 0.0, speed: 0.7 },
-    { x: 0.27, y: 0.52, radius: 0.16, phase: 1.3, speed: 0.9 },
-    { x: 0.43, y: 0.82, radius: 0.13, phase: 2.5, speed: 0.8 },
+    { x: 0.08, y: 0.18, radius: 0.12, phase: 0.0, speed: 0.7 },
+    { x: 0.21, y: 0.42, radius: 0.15, phase: 1.3, speed: 0.9 },
+    { x: 0.4, y: 0.85, radius: 0.1, phase: 2.5, speed: 0.8 },
     { x: 0.59, y: 0.25, radius: 0.17, phase: 3.8, speed: 0.65 },
-    { x: 0.77, y: 0.62, radius: 0.14, phase: 5.1, speed: 0.85 },
-    { x: 0.93, y: 0.14, radius: 0.13, phase: 1.9, speed: 0.75 },
-    { x: 0.12, y: 0.85, radius: 0.12, phase: 4.4, speed: 0.95 },
+    { x: 0.77, y: 0.62, radius: 0.05, phase: 5.1, speed: 0.5 },
+    { x: 0.92, y: 0.44, radius: 0.13, phase: 1.9, speed: 0.75 },
+    { x: 0.12, y: 0.8, radius: 0.12, phase: 4.4, speed: 0.95 },
     { x: 0.88, y: 0.88, radius: 0.15, phase: 0.8, speed: 0.6 },
 ];
 
