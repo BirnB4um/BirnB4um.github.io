@@ -6,6 +6,7 @@ import { parse, parseFragment, serialize } from 'parse5';
 import { defineConfig } from 'vite';
 
 const root = dirname(fileURLToPath(import.meta.url));
+const siteNameIconMask = readFileSync(resolve(root, 'public', 'assets', 'birnb4um-profile-favicon.svg')).toString('base64');
 const excludedDirectories = new Set(['.git', 'dist', 'node_modules', 'public']);
 
 function rootFiles() {
@@ -337,7 +338,7 @@ function renderPage(html, context) {
         <canvas class="dither-background page-background" aria-hidden="true"></canvas>
         <div class="page" id="top">
             <header class="site-header">
-                <a class="site-name" href="${escapeHtml(cleanUrl('index.html', siteRoot))}"><img class="site-name-icon" src="${escapeHtml(siteRoot)}assets/birnb4um-profile-favicon.svg?v=2" alt="" width="24" height="24">BirnB4um</a>
+                <a class="site-name" href="${escapeHtml(cleanUrl('index.html', siteRoot))}"><span class="site-name-icon" aria-hidden="true" style="--site-name-icon-mask: url(data:image/svg+xml;base64,${siteNameIconMask})"></span>BirnB4um</a>
                 <span class="header-path" title="${escapeHtml(folderPath)}">${escapeHtml(folderPath)}</span>
                 <button class="theme-toggle" type="button" hidden>
                     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
